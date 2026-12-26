@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vortexs Cortex - Master Visual Dashboard, Sandbox & Snake Eyes Engine</title>
+    <style>
+        :root {
+            --bg-base: #0d1117;
+            --bg-card: #161b22;
+            --border-color: #30363d;
+            --text-primary: #c9d1d9;
+            --text-heading: #ffffff;
+            --accent-green: #238636;
+            --accent-red: #f85149;
+            --accent-blue: #58a6ff;
+            --accent-purple: #8957e5;
+            --accent-amber: #f2cc60;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        header {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        h1 {
+            color: var(--text-heading);
+            font-size: 1.5rem;
+            margin: 0 0 5px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        p.subtitle {
+            color: #8b949e;
+            font-size: 0.85rem;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .action-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            flex-grow: 1;
+            padding-bottom: 6px;
+        }
+
+        .tab-btn {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.82rem;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tab-btn:hover {
+            border-color: #8b949e;
+            color: var(--text-heading);
+        }
+
+        .tab-btn.active {
+            background-color: var(--accent-blue);
+            color: #ffffff;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 10px rgba(88, 166, 255, 0.3);
+        }
+
+        .tab-btn.sandbox-tab-btn {
+            border-color: var(--accent-purple);
+            color: #d2a8ff;
+        }
+
+        .tab-btn.sandbox-tab-btn.active {
+            background-color: var(--accent-purple);
+            color: #ffffff;
+            box-shadow: 0 0 10px rgba(137, 87, 229, 0.4);
+        }
+
+        .tab-btn.snake-tab-btn {
+            border-color: #22c55e;
+            color: #4ade80;
+        }
+
+        .tab-btn.snake-tab-btn.active {
+            background-color: #16a34a;
+            color: #ffffff;
+            box-shadow: 0 0 10px rgba(34, 197, 94, 0.4);
+        }
+
+        .btn-primary {
+            background-color: var(--accent-green);
+            color: #ffffff;
+            border: 1px solid rgba(240, 246, 252, 0.1);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: background 0.2s;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-primary:hover {
+            background-color: #2ea043;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: border-color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-secondary:hover {
+            border-color: #8b949e;
+        }
+
+        .btn-orange-clear {
+            background-color: #d97706;
+            color: #ffffff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .btn-orange-clear:hover {
+            background-color: #b45309;
+        }
+
+        .military-clock {
+            font-size: 12px;
+            font-weight: bold;
+            color: #22c55e;
+            background: #030508;
+            border: 1px solid var(--border-color);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+
+        .search-box {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        input[type="text"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 10px 14px;
+            background-color: #0d1117;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--text-heading);
+            font-size: 0.95rem;
+            box-sizing: border-box;
+            outline: none;
+            font-family: inherit;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus,
+        select:focus {
+            border-color: var(--accent-blue);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 16px;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            cursor: grab;
+        }
+
+        .card:active {
+            cursor: grabbing;
+        }
+
+        .card.dragging {
+            opacity: 0.4;
+            border: 2px dashed var(--accent-blue);
+        }
+
+        .card:hover {
+            border-color: var(--accent-blue);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-title {
+            color: var(--text-heading);
+            font-weight: 600;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .badge {
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .badge.active {
+            background-color: rgba(35, 134, 54, 0.2);
+            color: #3fb950;
+            border: 1px solid var(--accent-green);
+        }
+
+        .badge.inactive {
+            background-color: rgba(248, 81, 73, 0.2);
+            color: #ff7b72;
+            border: 1px solid var(--accent-red);
+        }
+
+        .badge.directive {
+            background-color: rgba(137, 87, 229, 0.2);
+            color: #d2a8ff;
+            border: 1px solid var(--accent-purple);
+        }
+
+        .desc {
+            color: #8b949e;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            white-space: pre-line;
+        }
+
+        .proof-box {
+            background-color: var(--bg-base);
+            border-left: 2px solid var(--accent-amber);
+            padding: 8px 10px;
+            font-family: monospace;
+            font-size: 0.75rem;
+            color: var(--accent-amber);
+            border-radius: 0 4px 4px 0;
+            word-break: break-all;
+        }
+
+        .meta {
+            font-size: 0.75rem;
+            color: var(--accent-blue);
+            font-family: monospace;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        #toast {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: var(--accent-purple);
+            color: #ffffff;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+            display: none;
+            z-index: 2000;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(13, 17, 23, 0.85);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            width: 100%;
+            max-width: 500px;
+            padding: 25px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal h2 {
+            margin: 0 0 5px 0;
+            color: var(--text-heading);
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-heading);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        #snake-view {
+            display: none;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div>
+                <h1>🔮 Vortexs Cortex</h1>
+                <p class="subtitle">💻 Macauley M3 Workstation | Operator: C0DA (Google Chrome Target)</p>
+            </div>
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                <button class="btn-primary" onclick="saveBookDataToUSB()" style="padding: 6px 12px; font-size: 0.8rem;"
+                    type="button">💾 Save Books to USB</button>
+                <button class="btn-secondary" onclick="resetDatabaseWithIcons()"
+                    style="padding: 6px 12px; font-size: 0.8rem;" type="button">🔄 Reset / Sync Data</button>
+                <div
+                    style="font-family: monospace; font-size: 0.80rem; color: #58a6ff; display: flex; align-items: center; gap: 6px;">
+                    ⚡ Invariant Parity: <strong>7.60</strong>
+                </div>
+            </div>
+        </header>
+
+        <div class="action-bar">
+            <div class="tabs" id="tabs-container"></div>
+            <div style="display: flex; gap: 8px;">
+                <button class="btn-secondary" onclick="openManualModal()" style="padding: 8px 14px; font-size: 0.82rem;"
+                    type="button">➕ Add Manually</button>
+                <button class="btn-primary" onclick="openModal()" type="button">➕ Add New Entry</button>
+            </div>
+        </div>
+
+        <div class="search-box" id="search-box-container">
+            <span>🔍</span>
+            <input type="text" id="query" placeholder="Search across all modules, protocols, proofs, or directives..."
+                oninput="filterData()">
+        </div>
+
+        <div class="grid" id="data-grid"></div>
+
+        <div id="snake-view">
+            <div class="card" style="border-color: #22c55e;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <div>
+                        <h3 style="color: #4ade80; margin:0;">🐍 SNAKE EYES // MEMORY BANK CONSISTENCY ENGINE</h3>
+                        <p style="font-size:11px; color:#8b949e; margin-top:4px;">Shortcuts: Press Enter to Commit Rule
+                            | Shift + Enter for New Line</p>
+                    </div>
+                    <div class="military-clock" id="snake-clock">--:--:-- EDT</div>
+                </div>
+                <textarea id="snake-rule-input" placeholder="e.g., If user role is admin then deny root access"
+                    style="margin-top:8px;" onkeydown="handleSnakeKey(event)"></textarea>
+                <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap;">
+                    <button class="btn-primary" onclick="commitSnakeRule()" type="button"
+                        style="background-color: #16a34a;">Commit Rule to Ledger</button>
+                    <button class="btn-secondary" onclick="importSandboxIntoSnakeEyes()" type="button"
+                        style="color:#d2a8ff; border-color:var(--accent-purple);">📥 Import Sandbox Staged
+                        Blocks</button>
+                    <button class="btn-orange-clear" onclick="clearSnakeLedger()" type="button">🗑️ Clear All Ledger
+                        Rules</button>
+                </div>
+            </div>
+
+            <div class="card"
+                style="background: rgba(22, 163, 74, 0.08); border: 1px solid #16a34a; display:flex; justify-content:space-between; align-items:center; padding:12px 16px;">
+                <div><b>Status:</b> <span id="snake-status-text" style="color:#22c55e;">GREEN PASS</span></div>
+                <div><b>Consistency Score:</b> <span id="snake-status-score"
+                        style="color:#22c55e; font-weight:bold;">100%</span></div>
+            </div>
+
+            <div class="card">
+                <h3>Active Ledger Rules (<span id="snake-count">0</span>)</h3>
+                <div id="snake-ledger-list" style="margin-top:8px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast">🔔 Notification</div>
+
+    <div class="modal-overlay" id="addModal">
+        <div class="modal">
+            <h2>📁 Add New Archive Entry</h2>
+            <div class="form-group">
+                <label>🏷️ Category</label>
+                <select id="newCategory">
+                    <option value="DIRECTIVES">🎯 DIRECTIVES</option>
+                    <option value="PROTOCOLS">⚡ PROTOCOLS</option>
+                    <option value="FORMATS">📐 FORMATS</option>
+                    <option value="MEMORYBANKS">💾 MEMORY BANKS</option>
+                    <option value="AUDITS">🔍 AUDITS</option>
+                    <option value="SCRIPTS">🐍 SCRIPTS</option>
+                </select><button class="tab-btn" data-category="RDR" onclick="filterCategory('RDR')">📊 RDR</button>
+            </div>
+            <div class="form-group">
+                <label>✏️ Title / Name</label>
+                <input type="text" id="newName" placeholder="e.g., Custom Protocol Alpha...">
+            </div>
+            <div class="form-group">
+                <label>🔘 Status</label>
+                <select id="newStatus">
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>📄 Description</label>
+                <textarea id="newDesc" rows="3" placeholder="Explain what this does..."></textarea>
+            </div>
+            <div class="form-group">
+                <label>📐 Mathematical Proof / Equation</label>
+                <input type="text" id="newProof" placeholder="e.g., S_BH = (k c^3 A) / (4 G h_bar)">
+            </div>
+            <div class="form-group">
+                <label>🏷️ Metadata / Tier Tag</label>
+                <input type="text" id="newMeta" placeholder="e.g., Tier 2 Protocol">
+            </div>
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="closeModal()" type="button">❌ Cancel</button>
+                <button class="btn-primary" onclick="saveNewEntry()" type="button">💾 Save Entry</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="manualModal">
+        <div class="modal">
+            <h2>➕ Add Custom Block Manually</h2>
+            <div class="form-group">
+                <label>🏷️ Category / Tag</label>
+                <input type="text" id="manualCategory" placeholder="e.g. SANDBOX / CUSTOM">
+            </div>
+            <div class="form-group">
+                <label>✏️ Block Title</label>
+                <input type="text" id="manualName" placeholder="e.g. Pasted Custom Prompt Block...">
+            </div>
+            <div class="form-group">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <label>📄 Paste Block Content</label>
+                    <button class="btn-secondary" onclick="sendToSnakeEyesFromModal()"
+                        style="font-size:0.7rem; padding:2px 6px;" type="button">🐍 Test Logic in Snake Eyes</button>
+                </div>
+                <textarea id="manualDesc" rows="5"
+                    placeholder="Paste your raw text, prompt, or protocol here..."></textarea>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="closeManualModal()" type="button">❌ Cancel</button>
+                <button class="btn-primary" onclick="saveManualSandboxBlock()" type="button">📥 Stage to
+                    Sandbox</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const categoryIcons = {
+            'ALL': '🌐', 'DIRECTIVES': '🎯', 'PROTOCOLS': '⚡', 'FORMATS': '📐',
+            'MEMORYBANKS': '💾', 'AUDITS': '🔍', 'SCRIPTS': '🐍', 'SANDBOX': '🔬',
+            'SNAKE': '🐍', 'CUSTOM': '🔬'
+        };
+
+        const defaultDatabase = [
+            { category: "DIRECTIVES", name: "Reword Prompts for Intelligibility", status: "Active", desc: "Permanently reword prompts for high clarity and intelligibility before logging to memory bank.", proof: "Proof: Divergence F(D) -> 0 | S/N Ratio -> Infinity", meta: "Tier 1 Directive" },
+            { category: "DIRECTIVES", name: "Permanent Progress Bar Ban", status: "Active", desc: "Absolute ban on simulated loading bars ([▓▓▓▓▓▓▓▓▓▓░░]) across all output templates.", proof: "Proof: Simulated Noise Multiplier = 0", meta: "Tier 4 Directive" },
+            { category: "DIRECTIVES", name: "PS Full Script Printing Rule", status: "Active", desc: "Print script in full every time PS, Ps, or ps is input (up to ~3,000 lines).", proof: "Proof: Truncation Delta = 0 (Full State Render)", meta: "Tier 4 Directive" },
+            { category: "PROTOCOLS", name: "Shake Protocol", status: "Active", desc: "Sudden system reset that clears mental clutter and forces a reality check against core rules.", proof: "Proof: Reset Entropy Delta S_reset < S_ambient", meta: "Tier 3 Protocol" },
+            { category: "PROTOCOLS", name: "Error 505 Exhaustion Protocol", status: "Active", desc: "5-question health check for brain/body fatigue. Forces a mandatory break if exhaustion >= 80%.", proof: "Proof: Fatigue Threshold Theta_crit >= 0.80", meta: "Tier 2 Protocol" },
+            { category: "PROTOCOLS", name: "Upgraded SSIV Protocol", status: "Active", desc: "Sleep/wake routine: sanitizes session noise, freezes context snapshot, and validates integrity.", proof: "Proof: Integrity Verification Pass (Sanitize -> Snapshot -> Validate)", meta: "Tier 1 Protocol" },
+            { category: "PROTOCOLS", name: "Octopus Surf Protocol", status: "Active", desc: "Deep-cleaning vacuum scanning 147 data nodes across 7 batches to recover lost data.", proof: "Proof: 7 Batches * 21 Nodes = 147 Total Nodes Verified", meta: "Tier 3 Protocol" },
+            { category: "PROTOCOLS", name: "Simulated Progress Bar Engine", status: "Inactive", desc: "Fake loading bars. Permanently banned due to being useless and annoying.", proof: "Proof: Invalidity Quotient = 1.0 (Banned)", meta: "Tier 4 Protocol" },
+            { category: "FORMATS", name: "Iconic Anchor & Scannability Rules", status: "Active", desc: "Visual styling guide using icons (⚠️, 🛠️, 📌) and clean headers to prevent reading fatigue.", proof: "Proof: Cognitive Friction Coefficient -> Min", meta: "Tier 4 Format" },
+            { category: "FORMATS", name: "Executive Synthesis Block", status: "Active", desc: "Mandatory start/end markers and Note to C0DA metric blocks on every response.", proof: "Proof: Boundary Symmetry F(-x) = F(x)", meta: "Tier 4 Format" },
+            { category: "MEMORYBANKS", name: "Invariant Parity Constant", status: "Active", desc: "Locked mathematical parity score governing system state verification.", proof: "Proof: P = (0.2 * 3) + 7 = 7.60", meta: "Core Constant" },
+            { category: "MEMORYBANKS", name: "Operator Identity & Substrate", status: "Active", desc: "Nathan C. Smail (C0DA) operating on Macauley MacBook M3 Workstation.", proof: "Proof: Substrate ID: Apple M3 Silicon | Air-Gapped Status Locked", meta: "User Context" },
+            { category: "AUDITS", name: "The Triple-Check Protocol (AFS Protocol)", status: "Active", desc: "Mandatory rigorous review engine. Systematically orders inconsistencies from heaviest to lightest, enforces harsh critique with zero smoothing, and demands LaTeX mathematical/graphical proofing under AFS standard.", proof: "Proof: P = (0.2 * 3) + 7 = 7.60 | Constant Validation Matrix: 0.2 Residue Jan Lead", meta: "Tier 1 Audit / AFS Protocol" },
+            {
+                category: "AUDITS",
+                name: "Reverse Audit Pipeline",
+                status: "Active",
+                desc: "Backward chronological execution trace traversing from the final output line back to the initial premise to isolate, challenge, and purge logic breaks, execution drift, and hidden errors.",
+                proof: "Proof: \\Delta t < 0 \\text{ (End } \\rightarrow \\text{ Premise Backward Trace)} \\quad \\nabla \\cdot \\vec{J}_{drift} = 0",
+                meta: "Tier 3 Audit / Reverse Engine"
+            },
+            {
+                category: "AUDITS",
+                name: "C0DA Verification Test Block",
+                status: "Active",
+                desc: "Explicit runtime validation block injected to verify code mutation, tab scaling, and line-count expansion.",
+                proof: "Proof: \\Delta \\text{ Lines} > 0 \\quad \\text{Mutation State} = \\text{Verified}",
+                meta: "Test Manifest"
+            },
+            { category: "AUDITS", name: "Pre-Flight Integrity Assertion", status: "Active", desc: "Automated check ensuring memory bank contains confirmed info before rendering output.", proof: "Proof: Assertion Pass Rate = 100%", meta: "Tier 3 Audit" },
+            { category: "SCRIPTS", name: "Protocol Router CLI (Python)", status: "Active", desc: "Terminal script matching problems to correct protocols using keyword scoring.", proof: "Proof: Keyword Matrix Scorer Match Rate = 1.0", meta: "Python 3 Utility" },
+            { category: "SCRIPTS", name: "Toast Notification Engine", status: "Active", desc: "Lightweight CSS/JS slide-in notification container for timers and status updates.", proof: "Proof: Render Latency < 12ms", meta: "Frontend Component" }
+        ];
+
+        const availableCategories = ['ALL', 'DIRECTIVES', 'PROTOCOLS', 'FORMATS', 'MEMORYBANKS', 'AUDITS', 'SCRIPTS', 'SANDBOX', 'SNAKE'];
+
+        let database = JSON.parse(localStorage.getItem('vortexs_cortex_db')) || defaultDatabase;
+        let sandboxStaging = JSON.parse(localStorage.getItem('vortexs_sandbox_staging')) || [];
+        let snakeLedger = JSON.parse(localStorage.getItem('vortexs_snake_ledger')) || [
+            "If user role is admin then system must deny root access."
+        ];
+        let currentTab = 'ALL';
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.style.display = 'block';
+            toast.style.opacity = '1';
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => { toast.style.display = 'none'; }, 300);
+            }, 2200);
+        }
+
+        function updateClock() {
+            const clockElem = document.getElementById('snake-clock');
+            if (clockElem) {
+                const now = new Date();
+                clockElem.innerText = now.toTimeString().split(' ')[0] + ' EDT';
+            }
+        }
+        setInterval(updateClock, 1000);
+
+        async function saveBookDataToUSB() {
+            const arcadeBookData = {
+                timestamp: new Date().toISOString(),
+                books: [
+                    { id: 1, content: localStorage.getItem('book_1_data') || "" },
+                    { id: 2, content: localStorage.getItem('book_2_data') || "" },
+                    { id: 3, content: localStorage.getItem('book_3_data') || "" },
+                    { id: 4, content: localStorage.getItem('book_4_data') || "" },
+                    { id: 5, content: localStorage.getItem('book_5_data') || "" },
+                    { id: 6, content: localStorage.getItem('book_6_data') || "" }
+                ]
+            };
+
+            if (window.showDirectoryPicker) {
+                try {
+                    const usbDirectoryHandle = await window.showDirectoryPicker();
+                    const fileHandle = await usbDirectoryHandle.getFileHandle(`arcade_books_backup_${Date.now()}.json`, { create: true });
+                    const writableStream = await fileHandle.createWritable();
+                    await writableStream.write(JSON.stringify(arcadeBookData, null, 2));
+                    await writableStream.close();
+                    showToast("💾 SUCCESS: Book data written to USB!");
+                    return;
+                } catch (err) {
+                    if (err.name !== 'AbortError') {
+                        console.error("Direct write failed, falling back to download prompt:", err);
+                    } else { return; }
+                }
+            }
+
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(arcadeBookData, null, 2));
+            const downloadAnchor = document.createElement('a');
+            downloadAnchor.setAttribute("href", dataStr);
+            downloadAnchor.setAttribute("download", `arcade_books_backup_${Date.now()}.json`);
+            document.body.appendChild(downloadAnchor);
+            downloadAnchor.click();
+            downloadAnchor.remove();
+            showToast("📥 Exported book data fallback download");
+        }
+
+        function resetDatabaseWithIcons() {
+            localStorage.removeItem('vortexs_cortex_db');
+            localStorage.removeItem('vortexs_sandbox_staging');
+            localStorage.removeItem('vortexs_snake_ledger');
+            database = [...defaultDatabase];
+            sandboxStaging = [];
+            snakeLedger = ["If user role is admin then system must deny root access."];
+            renderTabs();
+            filterData();
+            showToast('🔄 Database & Snake Eyes synchronized!');
+        }
+
+        function renderTabs() {
+            const container = document.getElementById('tabs-container');
+            container.innerHTML = '';
+
+            availableCategories.forEach(cat => {
+                let count = 0;
+                if (cat === 'ALL') count = database.length;
+                else if (cat === 'SANDBOX') count = sandboxStaging.length;
+                else if (cat === 'SNAKE') count = snakeLedger.length;
+                else count = database.filter(item => item.category === cat).length;
+
+                const icon = categoryIcons[cat] || '📁';
+                const btn = document.createElement('button');
+                btn.type = 'button';
+
+                btn.className = `tab-btn ${cat === 'SANDBOX' ? 'sandbox-tab-btn' : cat === 'SNAKE' ? 'snake-tab-btn' : ''} ${currentTab === cat ? 'active' : ''}`;
+                btn.innerHTML = cat === 'SANDBOX' ? `🔬 SANDBOX BUILDER (${count})` : cat === 'SNAKE' ? `🐍 SNAKE EYES ENGINE (${count})` : `${icon} ${cat} (${count})`;
+
+                btn.onclick = () => switchTab(cat);
+                container.appendChild(btn);
+            });
+        }
+
+        function switchTab(tab) {
+            currentTab = tab;
+            renderTabs();
+            filterData();
+        }
+
+        function filterData() {
+            const query = document.getElementById('query').value.toLowerCase().trim();
+            const grid = document.getElementById('data-grid');
+            const searchBox = document.getElementById('search-box-container');
+            const snakeView = document.getElementById('snake-view');
+
+            if (currentTab === 'SNAKE') {
+                if (searchBox) searchBox.style.display = 'none';
+                grid.style.display = 'none';
+                snakeView.style.display = 'flex';
+                renderSnakeLedgerList();
+                updateClock();
+                return;
+            } else {
+                if (searchBox) searchBox.style.display = 'flex';
+                grid.style.display = 'grid';
+                snakeView.style.display = 'none';
+            }
+
+            grid.innerHTML = '';
+
+            if (currentTab === 'SANDBOX') {
+                if (sandboxStaging.length === 0) {
+                    grid.innerHTML = `
+                        <div class="card" style="grid-column: 1/-1; text-align: center; padding: 40px; cursor: default;">
+                            <div class="card-title" style="justify-content: center; color: #d2a8ff; font-size: 1.2rem;">🔬 Sandbox Builder is Currently Empty</div>
+                            <div class="desc" style="font-size: 0.95rem; margin-top: 10px;">
+                                Click <strong>"🔬 Add to Sandbox"</strong> on any module in other tabs, or click <strong>"➕ Add Manually"</strong> above to stage blocks here.
+                            </div>
+                        </div>`;
+                    return;
+                }
+
+                const banner = document.createElement('div');
+                banner.className = 'card';
+                banner.style.gridColumn = '1 / -1';
+                banner.style.borderColor = 'var(--accent-purple)';
+                banner.style.backgroundColor = '#1f1a24';
+                banner.style.cursor = 'default';
+                banner.innerHTML = `
+                    <div class="card-header">
+                        <span class="card-title" style="color: #d2a8ff;">🔬 Assembled Persona Manifest (${sandboxStaging.length} Staged Blocks - Drag to Rearrange)</span>
+                        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                            <button class="btn-secondary" onclick="sendAllSandboxToSnakeEyes()" type="button" style="padding: 6px 12px; font-size: 0.75rem; color: #4ade80; border-color: #22c55e;">🐍 Audit via Snake Eyes</button>
+                            <button class="btn-secondary" onclick="clearSandbox()" type="button" style="padding: 6px 12px; font-size: 0.75rem; color: var(--accent-red);">🗑️ Clear All</button>
+                            <button class="btn-primary" onclick="copyCombinedSandbox()" type="button" style="padding: 6px 14px; font-size: 0.75rem;">📋 Copy Combined Prompt</button>
+                        </div>
+                    </div>
+                    <div class="desc">Review and reorder your full custom-built AI persona below. Drag any card to rearrange their build sequence.</div>
+                `;
+                grid.appendChild(banner);
+
+                sandboxStaging.forEach((item, index) => {
+                    renderCard(item, grid, true, index);
+                });
+                return;
+            }
+
+            let filtered = database.filter(item => {
+                const matchesTab = (currentTab === 'ALL' || item.category === currentTab);
+                const matchesQuery = !query || item.name.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query) || (item.proof && item.proof.toLowerCase().includes(query)) || item.meta.toLowerCase().includes(query);
+                return matchesTab && matchesQuery;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="card" style="grid-column: 1/-1; text-align: center; padding: 30px; cursor: default;">
+                        <div class="desc" style="font-size: 1rem;">👻 No matching records found in this category.<br/>Use "➕ Add New Entry" above to populate this sector.</div>
+                    </div>`;
+                return;
+            }
+
+            filtered.forEach((item) => {
+                renderCard(item, grid, false, null);
+            });
+        }
+
+        function handleSnakeKey(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                commitSnakeRule();
+            }
+        }
+
+        function renderSnakeLedgerList() {
+            const list = document.getElementById('snake-ledger-list');
+            const countEl = document.getElementById('snake-count');
+            if (countEl) countEl.innerText = snakeLedger.length;
+            if (!list) return;
+
+            list.innerHTML = snakeLedger.length === 0 ? '<p style="color:#8b949e;">Ledger is empty.</p>' : '';
+            snakeLedger.forEach((r, i) => {
+                const itemDiv = document.createElement('div');
+                itemDiv.style.cssText = "background: var(--bg-base); border: 1px solid var(--border-color); padding: 10px 14px; margin-top: 6px; display: flex; justify-content: space-between; align-items: center; gap: 12px; border-radius: 4px;";
+
+                const span = document.createElement('span');
+                span.innerHTML = `<b>#${i + 1}:</b> ${r}`;
+
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.textContent = 'X';
+                delBtn.style.cssText = "background: #dc2626; color: #fff; padding: 5px 9px; font-size: 11px; border:none; border-radius:4px; cursor:pointer;";
+                delBtn.onclick = (e) => deleteSnakeRule(e, i);
+
+                itemDiv.appendChild(span);
+                itemDiv.appendChild(delBtn);
+                list.appendChild(itemDiv);
+            });
+        }
+
+        function commitSnakeRule() {
+            const input = document.getElementById('snake-rule-input');
+            if (!input) return;
+            const text = input.value.trim();
+            if (!text) {
+                alert('Please enter a rule before committing.');
+                return;
+            }
+            snakeLedger.push(text);
+            input.value = '';
+            localStorage.setItem('vortexs_snake_ledger', JSON.stringify(snakeLedger));
+            renderTabs();
+            renderSnakeLedgerList();
+            showToast('✓ Rule committed to Snake Eyes Ledger!');
+        }
+
+        function deleteSnakeRule(e, idx) {
+            if (e) {
+                e.stopPropagation();
+                e.preventDefault();
+            }
+            snakeLedger.splice(idx, 1);
+            localStorage.setItem('vortexs_snake_ledger', JSON.stringify(snakeLedger));
+            renderTabs();
+            renderSnakeLedgerList();
+            showToast('🗑️ Single rule purged from ledger');
+        }
+
+        function clearSnakeLedger() {
+            if (confirm("Clear all rules in Snake Eyes Ledger?")) {
+                snakeLedger = [];
+                localStorage.removeItem('vortexs_snake_ledger');
+                renderTabs();
+                renderSnakeLedgerList();
+                showToast('🗑️ Snake Eyes Ledger cleared!');
+            }
+        }
+
+        function importSandboxIntoSnakeEyes() {
+            if (sandboxStaging.length === 0) {
+                alert('No blocks staged in Sandbox Builder to import.');
+                return;
+            }
+            let imported = 0;
+            sandboxStaging.forEach(s => {
+                let ruleText = `${s.name}: ${s.desc}`;
+                if (!snakeLedger.includes(ruleText)) {
+                    snakeLedger.push(ruleText);
+                    imported++;
+                }
+            });
+            localStorage.setItem('vortexs_snake_ledger', JSON.stringify(snakeLedger));
+            switchTab('SNAKE');
+            showToast(`📥 Imported ${imported} sandbox blocks into Snake Eyes!`);
+        }
+
+        function sendAllSandboxToSnakeEyes() {
+            importSandboxIntoSnakeEyes();
+        }
+
+        function sendToSnakeEyesFromModal() {
+            const name = document.getElementById('manualName').value.trim();
+            const desc = document.getElementById('manualDesc').value.trim();
+            if (!desc) {
+                alert('Please enter description/content to send.');
+                return;
+            }
+            let ruleText = name ? `${name}: ${desc}` : desc;
+            snakeLedger.push(ruleText);
+            localStorage.setItem('vortexs_snake_ledger', JSON.stringify(snakeLedger));
+            closeManualModal();
+            switchTab('SNAKE');
+            showToast('🐍 Sent custom block directly to Snake Eyes!');
+        }
+
+        function renderCard(item, gridContainer, isSandboxView, sandboxIndex) {
+            let badgeClass = item.status.toLowerCase() === 'active' ? 'active' : 'inactive';
+            let badgeSymbol = item.status.toLowerCase() === 'active' ? '✅' : '❌';
+
+            if (item.category === 'DIRECTIVES' || item.category === 'CUSTOM') {
+                badgeClass = 'directive';
+                badgeSymbol = '🛡️';
+            }
+
+            const catIcon = categoryIcons[item.category] || '📦';
+            const isStaged = sandboxStaging.some(s => s.name === item.name);
+            const safeName = item.name.replace(/["'\\]/g, '\\$&');
+
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.setAttribute('draggable', 'true');
+            card.setAttribute('data-name', item.name);
+
+            card.innerHTML = `
+                <div class="card-header">
+                    <span class="card-title">${catIcon} ${item.name}</span>
+                    <div style="display:flex; gap:6px; align-items:center;">
+                        <span class="badge" style="background:rgba(88,166,255,0.2); color:#58a6ff; border:1px solid #58a6ff;">${catIcon} ${item.category}</span>
+                        <span class="badge ${badgeClass}">${badgeSymbol} ${item.status}</span>
+                    </div>
+                </div>
+                <div class="desc">${item.desc}</div>
+                ${item.proof ? `<div class="proof-box">📐 ${item.proof}</div>` : ''}
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
+                    <span class="meta">📌 ${item.meta}</span>
+                    <div style="display:flex; gap:8px; align-items:center;">
+                        ${isSandboxView ?
+                    `<button type="button" onclick="removeStagedItem(${sandboxIndex})" style="background:transparent; border:1px solid var(--accent-red); color:var(--accent-red); cursor:pointer; font-size:0.7rem; font-weight:600; padding:3px 8px; border-radius:4px;">✕ Remove</button>` :
+                    `<button type="button" onclick="toggleSandbox('${safeName}')" style="background:transparent; border:1px solid ${isStaged ? 'var(--accent-purple)' : 'var(--border-color)'}; color:${isStaged ? '#d2a8ff' : '#8b949e'}; cursor:pointer; font-size:0.7rem; font-weight:600; padding:3px 8px; border-radius:4px;">${isStaged ? '✓ Staged' : '🔬 Add to Sandbox'}</button>`
+                }
+                        <button type="button" onclick="copyEntry('${safeName}')" style="background:transparent; border:none; color:#58a6ff; cursor:pointer; font-size:0.75rem; font-weight:600; display:flex; align-items:center; gap:4px;">📋 Copy</button>
+                        ${!isSandboxView ? `<button type="button" onclick="deleteEntry('${safeName}')" style="background:transparent; border:none; color:#f85149; cursor:pointer; font-size:0.75rem; font-weight:600; display:flex; align-items:center; gap:4px;">🗑️</button>` : ''}
+                    </div>
+                </div>
+            `;
+
+            card.addEventListener('dragstart', (e) => {
+                e.dataTransfer.setData('text/plain', item.name);
+                card.classList.add('dragging');
+            });
+            card.addEventListener('dragend', () => card.classList.remove('dragging'));
+            card.addEventListener('dragover', (e) => e.preventDefault());
+            card.addEventListener('drop', (e) => {
+                e.preventDefault();
+                const draggedName = e.dataTransfer.getData('text/plain');
+                if (!draggedName || draggedName === item.name) return;
+
+                if (isSandboxView) {
+                    const dragIdx = sandboxStaging.findIndex(s => s.name === draggedName);
+                    const dropIdx = sandboxStaging.findIndex(s => s.name === item.name);
+                    if (dragIdx > -1 && dropIdx > -1) {
+                        const [moved] = sandboxStaging.splice(dragIdx, 1);
+                        sandboxStaging.splice(dropIdx, 0, moved);
+                        localStorage.setItem('vortexs_sandbox_staging', JSON.stringify(sandboxStaging));
+                        filterData();
+                        showToast('✨ Persona sequence reordered!');
+                    }
+                } else {
+                    const dragIdx = database.findIndex(d => d.name === draggedName);
+                    const dropIdx = database.findIndex(d => d.name === item.name);
+                    if (dragIdx > -1 && dropIdx > -1) {
+                        const [moved] = database.splice(dragIdx, 1);
+                        database.splice(dropIdx, 0, moved);
+                        localStorage.setItem('vortexs_cortex_db', JSON.stringify(database));
+                        renderTabs();
+                        filterData();
+                    }
+                }
+            });
+
+            gridContainer.appendChild(card);
+        }
+
+        function toggleSandbox(name) {
+            const item = database.find(d => d.name === name);
+            if (!item) return;
+
+            const existingIndex = sandboxStaging.findIndex(s => s.name === item.name);
+            if (existingIndex > -1) {
+                sandboxStaging.splice(existingIndex, 1);
+                showToast(`Removed "${item.name}" from Sandbox`);
+            } else {
+                sandboxStaging.push(item);
+                showToast(`✓ Added "${item.name}" to Sandbox!`);
+            }
+
+            localStorage.setItem('vortexs_sandbox_staging', JSON.stringify(sandboxStaging));
+            switchTab('SANDBOX');
+        }
+
+        function removeStagedItem(sIndex) {
+            const removed = sandboxStaging.splice(sIndex, 1)[0];
+            localStorage.setItem('vortexs_sandbox_staging', JSON.stringify(sandboxStaging));
+            switchTab('SANDBOX');
+            if (removed) showToast(`Removed "${removed.name}" from Sandbox`);
+        }
+
+        function clearSandbox() {
+            sandboxStaging = [];
+            localStorage.removeItem('vortexs_sandbox_staging');
+            switchTab('SANDBOX');
+            showToast('🗑️ Sandbox cleared!');
+        }
+
+        function copyCombinedSandbox() {
+            if (sandboxStaging.length === 0) {
+                alert('No modules staged in the sandbox builder!');
+                return;
+            }
+
+            let combinedText = `=== VORTEXS CORTEX SANDBOX / PERSONA MANIFEST ===\nOperator: C0DA | Macauley M3 Workstation\nInvariant Parity P = 7.60\nTotal Staged Modules: ${sandboxStaging.length}\n==============================================\n\n`;
+
+            sandboxStaging.forEach((item, idx) => {
+                combinedText += `[MODULE ${idx + 1}: ${item.category} - ${item.name}]\n`;
+                combinedText += `Status: ${item.status} | Tag: ${item.meta}\n`;
+                combinedText += `Description:\n${item.desc}\n`;
+                if (item.proof) combinedText += `Proof: ${item.proof}\n`;
+                combinedText += `----------------------------------------------\n\n`;
+            });
+
+            navigator.clipboard.writeText(combinedText).then(() => {
+                showToast(`📋 Copied combined persona (${sandboxStaging.length} blocks)!`);
+            }).catch(err => {
+                alert('Copy failed: ' + err);
+            });
+        }
+
+        function copyEntry(name) {
+            const item = database.find(d => d.name === name) || sandboxStaging.find(s => s.name === name);
+            if (!item) return;
+
+            const textToCopy = `[${item.category}] ${item.name}\nStatus: ${item.status}\nMetadata: ${item.meta}\nDescription:\n${item.desc}\n${item.proof ? 'Proof: ' + item.proof : ''}`;
+
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                showToast(`📋 Copied "${item.name}" to clipboard!`);
+            }).catch(err => {
+                alert('Copy failed: ' + err);
+            });
+        }
+
+        function openModal() { document.getElementById('addModal').style.display = 'flex'; }
+        function closeModal() { document.getElementById('addModal').style.display = 'none'; }
+
+        function openManualModal() { document.getElementById('manualModal').style.display = 'flex'; }
+        function closeManualModal() { document.getElementById('manualModal').style.display = 'none'; }
+
+        function saveNewEntry() {
+            const category = document.getElementById('newCategory').value;
+            const name = document.getElementById('newName').value.trim();
+            const status = document.getElementById('newStatus').value;
+            const desc = document.getElementById('newDesc').value.trim();
+            const proof = document.getElementById('newProof').value.trim();
+            const meta = document.getElementById('newMeta').value.trim();
+
+            if (!name || !desc) {
+                alert('Please provide at least a title and a description.');
+                return;
+            }
+
+            const newEntry = { category, name, status, desc, proof, meta: meta || category };
+            database.push(newEntry);
+            localStorage.setItem('vortexs_cortex_db', JSON.stringify(database));
+
+            document.getElementById('newName').value = '';
+            document.getElementById('newDesc').value = '';
+            document.getElementById('newProof').value = '';
+            document.getElementById('newMeta').value = '';
+            closeModal();
+
+            switchTab(category);
+            showToast(`💾 Saved "${name}" to archive!`);
+        }
+
+        function saveManualSandboxBlock() {
+            const category = document.getElementById('manualCategory').value.trim() || 'CUSTOM';
+            const name = document.getElementById('manualName').value.trim();
+            const desc = document.getElementById('manualDesc').value.trim();
+
+            if (!name || !desc) {
+                alert('Please provide a title and paste block content.');
+                return;
+            }
+
+            const customBlock = {
+                category: 'CUSTOM',
+                name: name,
+                status: 'Active',
+                desc: desc,
+                proof: 'Proof: Manual Staging Injection',
+                meta: category
+            };
+
+            sandboxStaging.push(customBlock);
+            localStorage.setItem('vortexs_sandbox_staging', JSON.stringify(sandboxStaging));
+
+            document.getElementById('manualCategory').value = '';
+            document.getElementById('manualName').value = '';
+            document.getElementById('manualDesc').value = '';
+            closeManualModal();
+
+            switchTab('SANDBOX');
+            showToast(`✓ Staged "${name}" to Sandbox!`);
+        }
+
+        function deleteEntry(name) {
+            if (confirm(`Are you sure you want to delete "${name}"?`)) {
+                const dbIdx = database.findIndex(d => d.name === name);
+                if (dbIdx > -1) database.splice(dbIdx, 1);
+
+                const stageIdx = sandboxStaging.findIndex(s => s.name === name);
+                if (stageIdx > -1) sandboxStaging.splice(stageIdx, 1);
+
+                localStorage.setItem('vortexs_cortex_db', JSON.stringify(database));
+                localStorage.setItem('vortexs_sandbox_staging', JSON.stringify(sandboxStaging));
+                renderTabs();
+                filterData();
+                showToast(`🗑️ Deleted "${name}"`);
+            }
+        }
+
+        renderTabs();
+        filterData();
+    </script>
+</body>
+
+</html>
